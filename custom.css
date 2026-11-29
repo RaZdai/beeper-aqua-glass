@@ -1,5 +1,5 @@
 /*
-Beeper Aqua Glass, v1.1
+Beeper Aqua Glass, v1.2
 A dark, translucent "glass" theme for Beeper Desktop, inspired by Apple's Liquid Glass design.
 https://github.com/RaZdai/beeper-aqua-glass
 
@@ -377,6 +377,24 @@ body.sub-window {
   }
 }
 
+/* In a narrow window Beeper collapses the rail: it slides off to the left and only a 15px strip
+   stays on screen as a hover target. Glass on that strip drew a stray panel edge over the chat
+   list, so the hidden rail stays invisible until it slides in (account-switcher--hovering). */
+.threads-list-container--hide-account > .account-switcher--floating:not(.account-switcher--hovering) {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+.threads-list-container--hide-account > .account-switcher--floating:not(.account-switcher--hovering) > * {
+  opacity: 0 !important;
+}
+
+.threads-list-container--hide-account > .account-switcher--floating > * {
+  transition: opacity 0.1s ease-in-out !important;
+}
+
 /* Unread count on an account: accent, with a ring so it lifts off the glass */
 [class*="AccountBadge-module__dot"] {
   box-shadow: 0 0 0 2px var(--badge-ring) !important;
@@ -716,15 +734,16 @@ body.sub-window {
   font-family: var(--font-family) !important;
 }
 
-/* "+" button: was a solid grey disc */
-[class*="ComposerHiddenActions-module__toggle"],
+/* "+" button: was a solid grey disc. Since Beeper 4.3.366 the icon inside also carries the toggle class,
+   so these rules name the button element; otherwise the icon got its own square glass box. */
+button[class*="ComposerHiddenActions-module__toggle"],
 [class*="BrandSendButton-module__container"] {
   width: 42px !important;
   height: 42px !important;
   min-width: 42px !important;
 }
 
-[class*="ComposerHiddenActions-module__toggle"] {
+button[class*="ComposerHiddenActions-module__toggle"] {
   box-sizing: border-box !important;
   display: flex !important;
   align-items: center !important;
@@ -738,12 +757,12 @@ body.sub-window {
   color: var(--sym) !important;
 }
 
-[class*="ComposerHiddenActions-module__toggle"]:hover {
+button[class*="ComposerHiddenActions-module__toggle"]:hover {
   background: var(--glass-bg-strong) !important;
 }
 
 /* Composer glyphs: one size, square boxes */
-[class*="ComposerHiddenActions-module__toggle"] svg,
+button[class*="ComposerHiddenActions-module__toggle"] svg,
 [class*="Emoji-module__emojiPicker"] svg,
 [class*="ComposeMessage-module__textAreaButtons"] svg {
   width: 22px !important;
@@ -997,6 +1016,19 @@ body.sub-window {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35), 0 0 0 0.5px rgba(0, 0, 0, 0.10) !important;
 }
 
+/* Beeper 4.3.366 shrank the knob to a 12x8 oval that starts 5px in and slides 10px. iOS uses a
+   round knob nearly as tall as the track: 12px circle, 2px from either end of the 32x16 track. */
+[class*="Toggle-module__track"] > [class*="Toggle-module__knob"] {
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  translate: -3px 0 !important;
+}
+
+[class*="Toggle-module__input"]:checked + [class*="Toggle-module__track"] > [class*="Toggle-module__knob"] {
+  translate: 13px 0 !important;
+}
+
 [class*="Toggle-module__border"] {
   display: none !important;
 }
@@ -1008,7 +1040,25 @@ body.sub-window {
   box-shadow: var(--glass-rim) !important;
   border: 0 !important;
   border-radius: var(--radius-pill) !important;
-  padding: 0 12px !important;
+  box-sizing: border-box !important;
+  height: 28px !important;
+  line-height: 28px !important;
+  padding: 0 30px 0 12px !important;
+}
+
+/* Beeper 4.3.366 made the select 15px tall and draws its arrow as ::after 10px from the right:
+   with the pill padding the arrow landed on the text. Room on the right, arrow centred. */
+.prefs-right-pane [class*="Dropdown-module__root"] {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+}
+
+.prefs-right-pane [class*="Dropdown-module__root"]::after {
+  top: 50% !important;
+  right: 13px !important;
+  transform: translateY(-50%) !important;
+  pointer-events: none !important;
 }
 
 /* Native radios and checkboxes: theme accent instead of the system colour */

@@ -91,7 +91,7 @@ The script changes one character in Beeper's app archive (`resources\app.asar`);
 
 ## Compatibility
 
-- **Tested:** built and checked on Beeper Desktop 4.3 on Windows 11, dark mode.
+- **Tested:** built on Beeper Desktop 4.3 and checked again on 4.3.366, Windows 11, dark mode.
 - **Untested:** macOS, Linux and light mode. The theme should work there, but expect rough edges.
 - **Beeper updates:** Beeper changes its class names now and then. If something looks off after an update, please open an issue with a screenshot.
 - **Native window frame:** on Windows, Beeper uses the normal Windows title bar, which CSS can't style.
